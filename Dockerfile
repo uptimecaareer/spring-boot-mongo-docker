@@ -1,4 +1,4 @@
-FROM openjdk:8-jre-alpine
+FROM openjdk:28-ea-26-jdk
 
 # Required for starting application up.
 RUN apk update && apk add /bin/sh
