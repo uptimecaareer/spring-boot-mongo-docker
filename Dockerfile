@@ -9,7 +9,7 @@ WORKDIR $PROJECT_HOME
 EXPOSE 8080
 CMD ["java", "-jar", "./spring-boot-mongo.jar"]
 
-# FROM openjdk:java-21
+# FROM openjdk:8-alpine
 
 # # Required for starting application up.
 # RUN apk update && apk add /bin/sh
