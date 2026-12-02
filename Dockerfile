@@ -1,4 +1,4 @@
-FROM openjdk:28-ea-26-jdk
+FROM openjdk:java-21-openjdk
 
 # Required for starting application up.
 RUN apk update && apk add /bin/sh
