@@ -1,4 +1,4 @@
-FROM openjdk:8-alpine
+FROM openjdk:8-jre-alpine
 
 # Required for starting application up.
 RUN apk update && apk add /bin/sh
@@ -11,3 +11,4 @@ COPY target/spring-boot-mongo-1.0.jar $PROJECT_HOME/spring-boot-mongo.jar
 WORKDIR $PROJECT_HOME
 EXPOSE 8080
 CMD ["java" ,"-jar","./spring-boot-mongo.jar"]
+
