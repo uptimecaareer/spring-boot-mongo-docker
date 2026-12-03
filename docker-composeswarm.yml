@@ -1,40 +1,77 @@
+# version: '3.1'
+
+# services:
+#   springboot:
+#     image: ravi365804/spring-boot-mongo:latest
+#     restart: always # This will be ignored if we deploy in docker swarm
+#     environment:
+#     - MONGO_DB_HOSTNAME=mongo
+#     - MONGO_DB_USERNAME=devdb
+#     - MONGO_DB_PASSWORD=devdb@1234
+#     ports:
+#       - 8080:8080
+#     working_dir: /opt/app
+#     depends_on:
+#       - mongo
+#     networks:
+#     - springoverlaynetwork
+#     deploy:  # This will be considered only in docker swarm.
+#       replicas: 2
+#       update_config:
+#         parallelism: 1
+#         delay: 20s
+#       restart_policy:
+#         condition: on-failure
+#         delay: 10s
+#         max_attempts: 5
+
+#   mongo:
+#     image: mongo
+#     environment:
+#     - MONGO_INITDB_ROOT_USERNAME=devdb
+#     - MONGO_INITDB_ROOT_PASSWORD=devdb@1234
+#     volumes:
+#       - mongodb:/data/db
+#     restart: always
+#     networks:
+#     - springoverlaynetwork
+
+# volumes:
+#   mongodb:
+#     external: true
+# networks:
+#   springoverlaynetwork:
+#     external: true
+
 version: '3.1'
 
 services:
   springboot:
     image: ravi365804/spring-boot-mongo:latest
-    restart: always # This will be ignored if we deploy in docker swarm
+    restart: always
     environment:
-    - MONGO_DB_HOSTNAME=mongo
-    - MONGO_DB_USERNAME=devdb
-    - MONGO_DB_PASSWORD=devdb@1234
+      MONGO_DB_HOSTNAME: mongo
+      MONGO_DB_USERNAME: devdb
+      MONGO_DB_PASSWORD: "devdb@1234"
+      MONGO_DB_AUTH_DATABASE: admin
     ports:
-      - 8080:8080
+      - "8080:8080"
     working_dir: /opt/app
     depends_on:
       - mongo
     networks:
-    - springoverlaynetwork
-    deploy:  # This will be considered only in docker swarm.
-      replicas: 2
-      update_config:
-        parallelism: 1
-        delay: 20s
-      restart_policy:
-        condition: on-failure
-        delay: 10s
-        max_attempts: 5
+      - springoverlaynetwork
 
   mongo:
     image: mongo
     environment:
-    - MONGO_INITDB_ROOT_USERNAME=devdb
-    - MONGO_INITDB_ROOT_PASSWORD=devdb@1234
+      MONGO_INITDB_ROOT_USERNAME: devdb
+      MONGO_INITDB_ROOT_PASSWORD: "devdb@1234"
     volumes:
       - mongodb:/data/db
     restart: always
     networks:
-    - springoverlaynetwork
+      - springoverlaynetwork
 
 volumes:
   mongodb:
@@ -43,3 +80,4 @@ volumes:
 networks:
   springoverlaynetwork:
     external: true
+    
